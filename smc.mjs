@@ -1,0 +1,2 @@
+export function gaps(bars){const out=[];for(let i=2;i<bars.length;i++){const a=bars[i-2],c=bars[i];if(c.low>a.high)out.push({index:i,type:'BULLISH',low:a.high,high:c.low});if(c.high<a.low)out.push({index:i,type:'BEARISH',low:c.high,high:a.low});}return out;}
+export function candidateBlocks(bars){const out=[];for(let i=1;i<bars.length;i++){const a=bars[i-1],b=bars[i];if(a.close<a.open&&b.close>a.high)out.push({index:i-1,type:'BULLISH',low:a.low,high:a.high});if(a.close>a.open&&b.close<a.low)out.push({index:i-1,type:'BEARISH',low:a.low,high:a.high});}return out;}

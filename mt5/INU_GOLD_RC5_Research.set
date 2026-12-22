@@ -1,0 +1,11 @@
+Strategy=0||0||1||7||Y
+Direction=0||0||1||2||Y
+UseTrailing=false||false||0||true||N
+EnableDemoTrading=true||false||0||true||N
+NewsBlocked=false||false||0||true||N
+EmergencyStop=false||false||0||true||N
+ATRMultiplier=1.5||1.5||0.5||2.0||Y
+RewardRisk=2.0||1.5||0.5||2.5||Y
+RiskPercent=0.25||0.25||0.01||0.25||N
+DailyLossPercent=1.0||1.0||0.1||1.0||N
+MaxTradesPerDay=4||4||1||4||N

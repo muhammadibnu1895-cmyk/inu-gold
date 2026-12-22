@@ -1,0 +1,4 @@
+import {analyze} from './engine.mjs';
+import {technical} from './indicators.mjs';
+export function smart(bars){const base=analyze(bars),t=technical(bars);const valid=base.signal==='BUY'?t.trend==='BULLISH'&&t.rsi>=50&&t.rsi<=75:base.signal==='SELL'?t.trend==='BEARISH'&&t.rsi>=25&&t.rsi<=50:false;return { ...base,signal:valid?base.signal:'WAIT',reason:valid?base.reason:'Await breakout and trend/momentum confirmation',technical:t, ...(valid?{}:{entry:null,sl:null,tp:null})};}
+export function structure(bars){if(bars.length<21)return {state:'UNKNOWN'};const b=bars.at(-1),p=bars.slice(-21,-1),high=Math.max(...p.map(x=>x.high)),low=Math.min(...p.map(x=>x.low));return {high,low,state:b.close>high?'BREAK_UP':b.close<low?'BREAK_DOWN':b.low<low&&b.close>low?'SWEEP_LOW':b.high>high&&b.close<high?'SWEEP_HIGH':'RANGE'};}
